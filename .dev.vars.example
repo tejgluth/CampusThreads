@@ -1,0 +1,5 @@
+# Used by the Shopify export script (local only; never used at runtime).
+SHOPIFY_STORE_DOMAIN="https://campusthreads.us/"
+SHOPIFY_STOREFRONT_TOKEN="your_storefront_token_here"
+SHOPIFY_API_VERSION="2026-01"
+

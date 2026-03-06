@@ -1,0 +1,7 @@
+node_modules
+.next
+.open-next
+reference/shopify-export
+public/shopify-media
+public/shopify-data
+

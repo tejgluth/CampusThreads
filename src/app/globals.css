@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #fcfbf8;
+  --foreground: #121212;
+  --muted: rgba(18, 18, 18, 0.62);
+  --card: #ffffff;
+  --border: rgba(18, 18, 18, 0.1);
+  --accent: #c8a24a;
+  --accent-ink: #1b1403;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-body);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 15% 0%, rgba(200, 162, 74, 0.12), transparent 55%),
+    radial-gradient(900px 600px at 85% 10%, rgba(0, 0, 0, 0.06), transparent 60%), var(--background);
+  color: var(--foreground);
+  font-family:
+    var(--font-body),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+.font-logo {
+  font-family: var(--font-logo), ui-serif, Georgia, serif;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+::selection {
+  background: rgba(200, 162, 74, 0.25);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee {
+  animation: marquee 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
