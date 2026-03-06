@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/money";
@@ -67,7 +67,46 @@ export function ProductDetail({
   );
 
   const [qty, setQty] = useState(1);
-  const canAdd = Boolean(variant?.availableForSale);
+
+  const [inventory, setInventory] = useState<{
+    configured: boolean;
+    quantity: number | null;
+  }>({ configured: false, quantity: null });
+
+  useEffect(() => {
+    const variantId = variant?.id;
+    if (!variantId) return;
+
+    const controller = new AbortController();
+    fetch(`/api/inventory?variantId=${encodeURIComponent(variantId)}`, {
+      signal: controller.signal,
+      cache: "no-store",
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || typeof data !== "object") return;
+        const configured = Boolean((data as { configured?: unknown }).configured);
+        const quantities = (data as { quantities?: unknown }).quantities as Record<string, unknown> | undefined;
+        const quantityRaw = quantities ? quantities[variantId] : undefined;
+        const quantity = typeof quantityRaw === "number" ? quantityRaw : null;
+        setInventory({ configured, quantity });
+        if (configured && typeof quantity === "number") {
+          setQty((q) => Math.min(q, Math.max(1, quantity)));
+        }
+      })
+      .catch(() => {
+        // Ignore: inventory is optional and may not be configured yet.
+      });
+
+    return () => controller.abort();
+  }, [variant?.id]);
+
+  const maxQty =
+    inventory.configured && typeof inventory.quantity === "number"
+      ? Math.max(1, inventory.quantity)
+      : 99;
+
+  const canAdd = Boolean(variant?.availableForSale) && (inventory.quantity == null || inventory.quantity > 0);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
@@ -89,7 +128,7 @@ export function ProductDetail({
           </div>
 
           {images.length > 1 ? (
-            <div className="mt-4 grid grid-cols-6 gap-2">
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
               {images.slice(0, 6).map((img, i) => (
                 <button
                   key={img.url}
@@ -132,6 +171,12 @@ export function ProductDetail({
                   {formatMoney(variant.compareAtPrice)}
                 </div>
               ) : null}
+            </div>
+          ) : null}
+
+          {inventory.configured && typeof inventory.quantity === "number" ? (
+            <div className="mt-2 text-xs text-muted">
+              {inventory.quantity > 0 ? `${inventory.quantity} in stock` : "Out of stock"}
             </div>
           ) : null}
 
@@ -179,7 +224,7 @@ export function ProductDetail({
                 <div className="w-10 text-center text-sm tabular-nums text-foreground">{qty}</div>
                 <button
                   type="button"
-                  onClick={() => setQty((q) => Math.min(99, q + 1))}
+                  onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background hover:bg-black/5"
                   aria-label="Increase quantity"
                 >

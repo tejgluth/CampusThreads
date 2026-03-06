@@ -3,3 +3,9 @@ SHOPIFY_STORE_DOMAIN="https://campusthreads.us/"
 SHOPIFY_STOREFRONT_TOKEN="your_storefront_token_here"
 SHOPIFY_API_VERSION="2026-01"
 
+# Optional: Supabase inventory tracking (runtime).
+# If unset, the storefront works normally and inventory endpoints return `{ configured: false }`.
+SUPABASE_URL="https://your-project.supabase.co"
+SUPABASE_ANON_KEY="your_anon_key_here"
+# Server-only: do NOT expose this key in any client-side code.
+SUPABASE_SERVICE_ROLE_KEY="your_service_role_key_here"

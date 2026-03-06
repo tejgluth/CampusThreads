@@ -91,3 +91,9 @@ export type ShopifyMenu = {
   title: string;
   items: ShopifyMenuItem[];
 };
+
+export type ShopifyShop = {
+  name?: string | null;
+  primaryDomain?: string | null;
+  logo?: ShopifyImage | null;
+};

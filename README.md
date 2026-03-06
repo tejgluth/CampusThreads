@@ -42,6 +42,11 @@ Required keys:
 - `SHOPIFY_STOREFRONT_TOKEN`
 - `SHOPIFY_API_VERSION` (defaults to `2026-01` if missing)
 
+Optional (runtime) keys for inventory tracking via Supabase:
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (or `SUPABASE_SERVICE_ROLE_KEY` on the server)
+
 ## Export / Sync Shopify Catalog + Media
 
 This exports JSON into `reference/` and produces runtime static assets in `public/`.
@@ -97,6 +102,32 @@ npm run deploy
    ```bash
    npm run deploy
    ```
+
+## Supabase Inventory (Setup Only)
+
+This project includes an optional inventory API endpoint:
+
+- `GET /api/inventory?variantId=<shopifyVariantGid>`
+
+If Supabase isn’t configured, it returns `{ configured: false }` and the storefront continues to work normally.
+
+Expected table (create in Supabase later):
+
+```sql
+create table if not exists inventory (
+  variant_id text primary key,
+  quantity integer not null default 0
+);
+```
+
+Configure secrets for Workers later (recommended):
+
+```bash
+npx wrangler secret put SUPABASE_URL
+npx wrangler secret put SUPABASE_ANON_KEY
+# Optional (server-only):
+npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+```
 
 ## PayPal TODO (No Code Yet)
 

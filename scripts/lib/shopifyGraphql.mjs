@@ -111,11 +111,16 @@ export async function shopifyGraphql({
   }
 
   if (!res.ok) {
+    const hint =
+      res.status === 401
+        ? `hint=Invalid Storefront token or Storefront API not enabled. Ensure you're using a Storefront API access token (not an Admin API token) and that it belongs to this store.`
+        : null;
     const msg = [
       `Shopify GraphQL request failed.`,
       `status=${res.status}`,
       requestId ? `requestId=${requestId}` : null,
       `endpoint=${redactUrl(endpoint)}`,
+      hint,
       payload?.errors ? `errors=${JSON.stringify(payload.errors)}` : null,
     ]
       .filter(Boolean)

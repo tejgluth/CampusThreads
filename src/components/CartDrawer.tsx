@@ -33,8 +33,9 @@ function QtyButton({
 
 export function CartDrawer() {
   const isCartOpen = useUiStore((s) => s.isCartOpen);
+  const openCart = useUiStore((s) => s.openCart);
   const closeCart = useUiStore((s) => s.closeCart);
-  const setOpen = useUiStore((s) => (open: boolean) => (open ? s.openCart() : s.closeCart()));
+  const setOpen = (open: boolean) => (open ? openCart() : closeCart());
 
   const lines = useCartStore((s) => s.lines);
   const removeItem = useCartStore((s) => s.removeItem);
@@ -64,6 +65,9 @@ export function CartDrawer() {
               <Dialog.Title className="text-base font-semibold tracking-tight text-foreground">
                 Cart
               </Dialog.Title>
+              <Dialog.Description className="sr-only">
+                Review items in your cart and proceed to checkout (coming soon).
+              </Dialog.Description>
               <Dialog.Close
                 aria-label="Close cart"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background transition hover:bg-black/5"

@@ -60,80 +60,96 @@ type CartState = {
 
 export const useCartStore = create<CartState>()(
   persist(
-    (set, get) => ({
-      lines: [],
-      addItem: (productId, variantId, qty, snapshot) => {
-        const quantity = clampQty(qty);
-        const lineId = variantId;
+    (set, get) => {
+      let lastLinesRef: CartLine[] | null = null;
+      let lastTotals: CartTotals | null = null;
 
-        set((state) => {
-          const existing = state.lines.find((l) => l.lineId === lineId);
-          if (existing) {
-            return {
-              lines: state.lines.map((l) =>
-                l.lineId === lineId ? { ...l, quantity: clampQty(l.quantity + quantity) } : l,
-              ),
-            };
-          }
+      function computeTotals(lines: CartLine[]): CartTotals {
+        const currencyCode = lines[0]?.price.currencyCode ?? "USD";
+        let subtotal = "0.00";
+        let itemCount = 0;
 
-          if (!snapshot) {
-            // If the caller didn't provide snapshot info, store a minimal placeholder.
+        for (const l of lines) {
+          itemCount += l.quantity;
+          if (l.price.currencyCode !== currencyCode) continue;
+          subtotal = addAmounts(subtotal, mulAmount(l.price.amount, l.quantity));
+        }
+
+        return {
+          currencyCode,
+          subtotal: money(subtotal, currencyCode),
+          itemCount,
+        };
+      }
+
+      return {
+        lines: [],
+        addItem: (productId, variantId, qty, snapshot) => {
+          const quantity = clampQty(qty);
+          const lineId = variantId;
+
+          set((state) => {
+            const existing = state.lines.find((l) => l.lineId === lineId);
+            if (existing) {
+              return {
+                lines: state.lines.map((l) =>
+                  l.lineId === lineId ? { ...l, quantity: clampQty(l.quantity + quantity) } : l,
+                ),
+              };
+            }
+
+            if (!snapshot) {
+              // If the caller didn't provide snapshot info, store a minimal placeholder.
+              return {
+                lines: [
+                  ...state.lines,
+                  {
+                    lineId,
+                    productId,
+                    productHandle: "unknown",
+                    productTitle: "Item",
+                    variantId,
+                    variantTitle: "Variant",
+                    selectedOptions: [],
+                    price: money("0.00", "USD"),
+                    image: null,
+                    quantity,
+                  },
+                ],
+              };
+            }
+
             return {
               lines: [
                 ...state.lines,
                 {
                   lineId,
-                  productId,
-                  productHandle: "unknown",
-                  productTitle: "Item",
-                  variantId,
-                  variantTitle: "Variant",
-                  selectedOptions: [],
-                  price: money("0.00", "USD"),
-                  image: null,
                   quantity,
+                  ...snapshot,
                 },
               ],
             };
-          }
-
-          return {
-            lines: [
-              ...state.lines,
-              {
-                lineId,
-                quantity,
-                ...snapshot,
-              },
-            ],
-          };
-        });
-      },
-      removeItem: (lineId) =>
-        set((state) => ({ lines: state.lines.filter((l) => l.lineId !== lineId) })),
-      updateQty: (lineId, qty) => {
-        const quantity = clampQty(qty);
-        set((state) => ({
-          lines: state.lines.map((l) => (l.lineId === lineId ? { ...l, quantity } : l)),
-        }));
-      },
-      clearCart: () => set({ lines: [] }),
-      getItemCount: () => get().lines.reduce((sum, l) => sum + l.quantity, 0),
-      getTotals: () => {
-        const lines = get().lines;
-        const currencyCode = lines[0]?.price.currencyCode ?? "USD";
-        const subtotal = lines.reduce((sum, l) => {
-          if (l.price.currencyCode !== currencyCode) return sum;
-          return addAmounts(sum, mulAmount(l.price.amount, l.quantity));
-        }, "0.00");
-
-        return {
-          currencyCode,
-          subtotal: money(subtotal, currencyCode),
-          itemCount: lines.reduce((sum, l) => sum + l.quantity, 0),
-        };
-      },
-    }),
+          });
+        },
+        removeItem: (lineId) =>
+          set((state) => ({ lines: state.lines.filter((l) => l.lineId !== lineId) })),
+        updateQty: (lineId, qty) => {
+          const quantity = clampQty(qty);
+          set((state) => ({
+            lines: state.lines.map((l) => (l.lineId === lineId ? { ...l, quantity } : l)),
+          }));
+        },
+        clearCart: () => set({ lines: [] }),
+        getItemCount: () => get().getTotals().itemCount,
+        getTotals: () => {
+          const lines = get().lines;
+          if (lines === lastLinesRef && lastTotals) return lastTotals;
+          lastLinesRef = lines;
+          lastTotals = computeTotals(lines);
+          return lastTotals;
+        },
+      };
+    },
     {
       name: "campusthreads.cart.v1",
       version: 1,

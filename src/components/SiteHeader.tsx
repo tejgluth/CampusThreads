@@ -1,12 +1,13 @@
 "use client";
 
 import { Menu, Search, ShoppingBag, User } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { Marquee } from "@/components/Marquee";
 import { cn } from "@/lib/cn";
-import type { ShopifyCollection, ShopifyPage } from "@/lib/shopifyTypes";
+import type { ShopifyCollection, ShopifyPage, ShopifyShop } from "@/lib/shopifyTypes";
 import { useCartStore } from "@/store/cart";
 import { useUiStore } from "@/store/ui";
 
@@ -24,6 +25,7 @@ export function SiteHeader() {
   const openCart = useUiStore((s) => s.openCart);
   const itemCount = useCartStore((s) => s.getItemCount());
 
+  const [shop, setShop] = useState<ShopifyShop | null>(null);
   const [collections, setCollections] = useState<ShopifyCollection[]>([]);
   const [pages, setPages] = useState<ShopifyPage[]>([]);
   const [scrolled, setScrolled] = useState(false);
@@ -37,6 +39,9 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    safeFetchJson<ShopifyShop>("/shopify-data/shop.json").then((data) => {
+      if (data) setShop(data);
+    });
     safeFetchJson<ShopifyCollection[]>("/shopify-data/collections.json").then((data) => {
       if (data) setCollections(data);
     });
@@ -49,6 +54,7 @@ export function SiteHeader() {
   const topCollections = useMemo(() => {
     return collections
       .slice()
+      .filter((c) => c.handle !== "frontpage")
       .sort((a, b) => a.title.localeCompare(b.title))
       .slice(0, 10);
   }, [collections]);
@@ -61,8 +67,8 @@ export function SiteHeader() {
         scrolled ? "border-b border-border shadow-sm" : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-        <div className="flex w-1/3 items-center gap-2">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:py-4">
+        <div className="flex flex-1 items-center gap-2">
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-black/5 md:hidden"
@@ -75,9 +81,9 @@ export function SiteHeader() {
             <Link href="/" className="hover:text-foreground/70">
               Home
             </Link>
-            <details className="relative">
+            <details className="relative z-50">
               <summary className="cursor-pointer list-none hover:text-foreground/70">Shop</summary>
-              <div className="absolute left-0 mt-3 w-72 overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+              <div className="absolute left-0 z-50 mt-3 w-72 overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
                 <div className="p-2">
                   <Link
                     href="/collections/all"
@@ -111,17 +117,33 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <div className="flex w-1/3 justify-center">
+        <div className="flex flex-1 justify-center">
           <Link
             href="/"
-            className="font-logo text-2xl tracking-tight text-accent hover:opacity-90"
-            aria-label="Campus Threads"
+            className={cn(
+              "inline-flex items-center justify-center",
+              shop?.logo?.url ? "max-w-[220px] md:max-w-[340px]" : "",
+            )}
+            aria-label={shop?.name ?? "Campus Threads"}
           >
-            Campus Threads
+            {shop?.logo?.url ? (
+              <Image
+                src={shop.logo.url}
+                alt={(shop.logo.altText?.trim() ? shop.logo.altText : shop.name) ?? "Campus Threads"}
+                width={320}
+                height={120}
+                priority
+                className="h-14 w-auto md:h-16"
+              />
+            ) : (
+              <span className="font-logo text-2xl tracking-tight text-accent hover:opacity-90">
+                Campus Threads
+              </span>
+            )}
           </Link>
         </div>
 
-        <div className="flex w-1/3 items-center justify-end gap-2">
+        <div className="flex flex-1 items-center justify-end gap-2">
           <Link
             href="/search"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-black/5"

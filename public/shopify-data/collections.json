@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "gid://shopify/Collection/286947541067",
+    "handle": "frontpage",
+    "title": "Home page",
+    "descriptionHtml": "",
+    "image": null
+  },
+  {
+    "id": "gid://shopify/Collection/287008063563",
+    "handle": "knight-life-hoodies",
+    "title": "Knight-life Hoodies",
+    "descriptionHtml": "",
+    "image": {
+      "url": "/shopify-media/64a1f5919250692c37040a4353f96564fa8366002010cf182d12e4d2d2f30220.jpg",
+      "altText": null,
+      "width": 892,
+      "height": 880
+    }
+  }
+]

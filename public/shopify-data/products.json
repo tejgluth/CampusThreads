@@ -1,1 +1,647 @@
-[]
+[
+  {
+    "id": "gid://shopify/Product/7426847178827",
+    "handle": "black-b-stars-hoodie",
+    "title": "Black \"B Stars\" Hoodie",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "<p><span>10 oz Garment-Dyed Stringless Hoodie</span></p>\n<p><span>Gold Embroidery</span></p>\n<p><span>Hoodies Hand-Delivered on Campus</span><span></span></p>",
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41716864024651",
+        "title": "S",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "S"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41716864057419",
+        "title": "M",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "M"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41716864090187",
+        "title": "L",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "L"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": {
+      "url": "/shopify-media/cebecb6176f42298c000c7e3c5066053fb8cd129f9e51f457dc6ae0ed625e64d.png",
+      "altText": null,
+      "width": 2532,
+      "height": 3234
+    },
+    "images": [
+      {
+        "url": "/shopify-media/cebecb6176f42298c000c7e3c5066053fb8cd129f9e51f457dc6ae0ed625e64d.png",
+        "altText": null,
+        "width": 2532,
+        "height": 3234
+      },
+      {
+        "url": "/shopify-media/d66fb6d6aa1005aa5afb705d301ee104c25565bc2e43f0a72cdcda576bd4bf3e.png",
+        "altText": null,
+        "width": 3024,
+        "height": 4032
+      },
+      {
+        "url": "/shopify-media/c0b8f41a21788826bc97081896c965a27f527afa948662852042a5950d60c15d.png",
+        "altText": null,
+        "width": 2859,
+        "height": 3193
+      },
+      {
+        "url": "/shopify-media/27aea0e51ad1f8010988fe0e4cb7234d8b2c8c0169a0dbc58b304b4bcad9f008.png",
+        "altText": null,
+        "width": 4136,
+        "height": 4136
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Product/7427242098763",
+    "handle": "cream-go-knights-hoodie",
+    "title": "Cream \"Go Knight's!' Hoodie",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "<p><span>10 oz Garment-Dyed Stringless Hoodie</span></p>\n<p><span>Maroon Embroidery</span></p>\n<p><span>Hoodies Hand-Delivered on Campus</span></p>",
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41717988491339",
+        "title": "S",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "S"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41717988524107",
+        "title": "M",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "M"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41717988556875",
+        "title": "L",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "L"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": {
+      "url": "/shopify-media/b340df365524f70e60884132dc92934bfc3519406b61bd49971fda0a50d1c05a.png",
+      "altText": null,
+      "width": 2724,
+      "height": 3552
+    },
+    "images": [
+      {
+        "url": "/shopify-media/b340df365524f70e60884132dc92934bfc3519406b61bd49971fda0a50d1c05a.png",
+        "altText": null,
+        "width": 2724,
+        "height": 3552
+      },
+      {
+        "url": "/shopify-media/d4ceb34051850e9645ff9b21347a09cb1c21c8d3e50adf75cc9107e4fa5158a0.png",
+        "altText": null,
+        "width": 3024,
+        "height": 4032
+      },
+      {
+        "url": "/shopify-media/6042ef359eb225876562aabfecd6788f4024035f0ba22e5fa22fa41b57c84f2a.png",
+        "altText": null,
+        "width": 2913,
+        "height": 3726
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Product/7438581629003",
+    "handle": "cream-b-stars-crewneck",
+    "title": "Cream \"B\" Stars Crewneck",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "<p><span>Made of soft 3-end fleece</span></p>\n<p><span>Maroon Embroidery</span></p>\n<p><span>Crewnecks Hand-Delivered on Campus</span></p>",
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      },
+      {
+        "name": "Color",
+        "values": [
+          "Cream"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41759324143691",
+        "title": "S / Cream",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "S"
+          },
+          {
+            "name": "Color",
+            "value": "Cream"
+          }
+        ],
+        "price": {
+          "amount": "60.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41759324176459",
+        "title": "M / Cream",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "M"
+          },
+          {
+            "name": "Color",
+            "value": "Cream"
+          }
+        ],
+        "price": {
+          "amount": "60.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41759324209227",
+        "title": "L / Cream",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "L"
+          },
+          {
+            "name": "Color",
+            "value": "Cream"
+          }
+        ],
+        "price": {
+          "amount": "60.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": {
+      "url": "/shopify-media/3d5b3c1908a9a9be4084cc07dc5143747ad4648f800b2e81b112d5641aa071a0.png",
+      "altText": null,
+      "width": 4218,
+      "height": 5624
+    },
+    "images": [
+      {
+        "url": "/shopify-media/3d5b3c1908a9a9be4084cc07dc5143747ad4648f800b2e81b112d5641aa071a0.png",
+        "altText": null,
+        "width": 4218,
+        "height": 5624
+      },
+      {
+        "url": "/shopify-media/d4ba6c43548b10fb408d0e0838f89579db0b6b458858c0ef3cf35eb7239779fd.png",
+        "altText": null,
+        "width": 4185,
+        "height": 5581
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Product/7438585299019",
+    "handle": "knights-black-baseball-cap",
+    "title": "\"Knights\" Black Baseball Cap",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "",
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41759330205771",
+        "title": "Default Title",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Title",
+            "value": "Default Title"
+          }
+        ],
+        "price": {
+          "amount": "30.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": null,
+    "images": []
+  },
+  {
+    "id": "gid://shopify/Product/7438585462859",
+    "handle": "bishops-b-golf-cap",
+    "title": "Bishop's \"B\" Golf Cap",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "",
+    "options": [
+      {
+        "name": "Color",
+        "values": [
+          "Black",
+          "White"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41759332237387",
+        "title": "Black",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Color",
+            "value": "Black"
+          }
+        ],
+        "price": {
+          "amount": "35.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41759332270155",
+        "title": "White",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Color",
+            "value": "White"
+          }
+        ],
+        "price": {
+          "amount": "35.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": null,
+    "images": []
+  },
+  {
+    "id": "gid://shopify/Product/7438587297867",
+    "handle": "black-go-knights-hoodie",
+    "title": "Black \"Go Knight's!\" Hoodie",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": false,
+    "descriptionHtml": "",
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "L",
+          "M"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41759343804491",
+        "title": "S",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "S"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41759343837259",
+        "title": "L",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "L"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41759343870027",
+        "title": "M",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "M"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": null,
+    "images": []
+  },
+  {
+    "id": "gid://shopify/Product/7445186052171",
+    "handle": "black",
+    "title": "Black \"B\" Stars Hoodie SAMPLE",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "",
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "L",
+          "M",
+          "S"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/41785690259531",
+        "title": "L",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "L"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41785690292299",
+        "title": "M",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "M"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      },
+      {
+        "id": "gid://shopify/ProductVariant/41785690325067",
+        "title": "S",
+        "sku": null,
+        "availableForSale": false,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "S"
+          }
+        ],
+        "price": {
+          "amount": "65.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": null
+      }
+    ],
+    "featuredImage": null,
+    "images": []
+  },
+  {
+    "id": "gid://shopify/Product/7586070691915",
+    "handle": "black-b-quarter-zip",
+    "title": "Black \"B\" Quarter-Zip",
+    "vendor": "Campus Threads",
+    "productType": "",
+    "tags": [],
+    "availableForSale": true,
+    "descriptionHtml": "<p><span>8.25 oz 3-End Fleece</span></p>\n<p><span>100% Cotton Face</span></p>\n<p><span>Premium Embroidery</span></p>\n<p><span>Hoodies Hand-Delivered on Campus</span></p>\n<p> </p>\n<p> </p>",
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/42127468134475",
+        "title": "S",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "S"
+          }
+        ],
+        "price": {
+          "amount": "50.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": {
+          "amount": "20.0",
+          "currencyCode": "USD"
+        }
+      },
+      {
+        "id": "gid://shopify/ProductVariant/42127468167243",
+        "title": "M",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "M"
+          }
+        ],
+        "price": {
+          "amount": "50.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": {
+          "amount": "20.0",
+          "currencyCode": "USD"
+        }
+      },
+      {
+        "id": "gid://shopify/ProductVariant/42127468200011",
+        "title": "L",
+        "sku": null,
+        "availableForSale": true,
+        "selectedOptions": [
+          {
+            "name": "Size",
+            "value": "L"
+          }
+        ],
+        "price": {
+          "amount": "50.0",
+          "currencyCode": "USD"
+        },
+        "compareAtPrice": {
+          "amount": "20.0",
+          "currencyCode": "USD"
+        }
+      }
+    ],
+    "featuredImage": null,
+    "images": []
+  }
+]

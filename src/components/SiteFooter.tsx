@@ -1,15 +1,22 @@
 import Link from "next/link";
 
-import { getPolicies } from "@/lib/catalog";
+import { getMenus, getPolicies } from "@/lib/catalog";
 
 export async function SiteFooter() {
-  const policies = await getPolicies();
+  const [policies, menus] = await Promise.all([getPolicies(), getMenus()]);
   const policyLinks = [
     policies.privacyPolicy ? { href: "/policies/privacy-policy", label: "Privacy" } : null,
     policies.refundPolicy ? { href: "/policies/refund-policy", label: "Refund" } : null,
     policies.shippingPolicy ? { href: "/policies/shipping-policy", label: "Shipping" } : null,
     policies.termsOfService ? { href: "/policies/terms-of-service", label: "Terms" } : null,
   ].filter(Boolean) as Array<{ href: string; label: string }>;
+
+  const footerMenu = menus.find((m) => m.handle === "footer" || m.handle === "footer-menu") ?? null;
+  const reservedHrefs = new Set(["/collections/all", "/search", "/cart"]);
+  const footerLinks = (footerMenu?.items ?? [])
+    .map((i) => ({ href: i.url, label: i.title }))
+    .filter((l) => l.href.startsWith("/"))
+    .filter((l) => !reservedHrefs.has(l.href));
 
   return (
     <footer className="border-t border-border bg-background">
@@ -30,6 +37,11 @@ export async function SiteFooter() {
           <Link href="/cart" className="hover:text-foreground/70">
             Cart
           </Link>
+          {footerLinks.map((l) => (
+            <Link key={l.href} href={l.href} className="hover:text-foreground/70">
+              {l.label}
+            </Link>
+          ))}
           {policyLinks.length ? (
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
               {policyLinks.map((l) => (

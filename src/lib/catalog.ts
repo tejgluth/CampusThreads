@@ -10,6 +10,7 @@ import type {
   ShopifyPoliciesExport,
   ShopifyPolicy,
   ShopifyProduct,
+  ShopifyShop,
 } from "@/lib/shopifyTypes";
 
 const ASSET_ORIGIN = "http://assets.local";
@@ -21,9 +22,16 @@ type CatalogJsonMap = {
   pages: ShopifyPage[];
   policies: ShopifyPoliciesExport;
   menus: ShopifyMenu[];
+  shop: ShopifyShop | null;
 };
 
 const memo = new Map<keyof CatalogJsonMap, Promise<CatalogJsonMap[keyof CatalogJsonMap]>>();
+
+function productHasImage(p: ShopifyProduct) {
+  if (p.featuredImage?.url) return true;
+  if (Array.isArray(p.images) && p.images.some((img) => Boolean(img?.url))) return true;
+  return false;
+}
 
 function assetPathFor(key: keyof CatalogJsonMap) {
   switch (key) {
@@ -39,6 +47,8 @@ function assetPathFor(key: keyof CatalogJsonMap) {
       return "/shopify-data/policies.json";
     case "menus":
       return "/shopify-data/menus.json";
+    case "shop":
+      return "/shopify-data/shop.json";
   }
 }
 
@@ -98,12 +108,17 @@ async function loadCatalogJson<K extends keyof CatalogJsonMap>(
 
 export async function getAllProducts(): Promise<ShopifyProduct[]> {
   const products = await loadCatalogJson("products", []);
-  return products.slice().sort((a, b) => a.title.localeCompare(b.title));
+  return products
+    .filter(productHasImage)
+    .slice()
+    .sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export async function getProductByHandle(handle: string): Promise<ShopifyProduct | null> {
   const products = await loadCatalogJson("products", []);
-  return products.find((p) => p.handle === handle) ?? null;
+  const p = products.find((x) => x.handle === handle) ?? null;
+  if (!p) return null;
+  return productHasImage(p) ? p : null;
 }
 
 export async function getCollections(): Promise<ShopifyCollection[]> {
@@ -129,7 +144,10 @@ export async function getCollectionByHandle(
         descriptionHtml: "",
         image: null,
       },
-      products: products.slice().sort((a, b) => a.title.localeCompare(b.title)),
+      products: products
+        .filter(productHasImage)
+        .slice()
+        .sort((a, b) => a.title.localeCompare(b.title)),
     };
   }
 
@@ -138,7 +156,10 @@ export async function getCollectionByHandle(
 
   const entries = mapping[handle] ?? [];
   const byHandle = new Map(products.map((p) => [p.handle, p] as const));
-  const list = entries.map((e) => byHandle.get(e.handle)).filter(Boolean) as ShopifyProduct[];
+  const list = entries
+    .map((e) => byHandle.get(e.handle))
+    .filter((p): p is ShopifyProduct => Boolean(p))
+    .filter(productHasImage) as ShopifyProduct[];
 
   return { collection, products: list };
 }
@@ -149,6 +170,7 @@ export async function searchProducts(query: string): Promise<ShopifyProduct[]> {
   const products = await loadCatalogJson("products", []);
 
   return products.filter((p) => {
+    if (!productHasImage(p)) return false;
     const hay = [p.title, p.vendor ?? "", p.productType ?? "", (p.tags ?? []).join(" "), p.handle]
       .join(" ")
       .toLowerCase();
@@ -188,4 +210,8 @@ export async function getPolicyByHandle(handle: string): Promise<ShopifyPolicy |
 
 export async function getMenus(): Promise<ShopifyMenu[]> {
   return await loadCatalogJson("menus", []);
+}
+
+export async function getShop(): Promise<ShopifyShop | null> {
+  return await loadCatalogJson("shop", null);
 }

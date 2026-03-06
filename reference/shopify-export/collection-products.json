@@ -1,1 +1,52 @@
-{"all":[]}
+{
+  "frontpage": [
+    {
+      "id": "gid://shopify/Product/7426847178827",
+      "handle": "black-b-stars-hoodie"
+    }
+  ],
+  "knight-life-hoodies": [
+    {
+      "id": "gid://shopify/Product/7426847178827",
+      "handle": "black-b-stars-hoodie"
+    },
+    {
+      "id": "gid://shopify/Product/7427242098763",
+      "handle": "cream-go-knights-hoodie"
+    }
+  ],
+  "all": [
+    {
+      "id": "gid://shopify/Product/7426847178827",
+      "handle": "black-b-stars-hoodie"
+    },
+    {
+      "id": "gid://shopify/Product/7427242098763",
+      "handle": "cream-go-knights-hoodie"
+    },
+    {
+      "id": "gid://shopify/Product/7438581629003",
+      "handle": "cream-b-stars-crewneck"
+    },
+    {
+      "id": "gid://shopify/Product/7438585299019",
+      "handle": "knights-black-baseball-cap"
+    },
+    {
+      "id": "gid://shopify/Product/7438585462859",
+      "handle": "bishops-b-golf-cap"
+    },
+    {
+      "id": "gid://shopify/Product/7438587297867",
+      "handle": "black-go-knights-hoodie"
+    },
+    {
+      "id": "gid://shopify/Product/7445186052171",
+      "handle": "black"
+    },
+    {
+      "id": "gid://shopify/Product/7586070691915",
+      "handle": "black-b-quarter-zip"
+    }
+  ]
+}

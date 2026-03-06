@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "id": "gid://shopify/Menu/207155986507",
+    "handle": "main-menu",
+    "title": "Main menu",
+    "items": [
+      {
+        "title": "Home",
+        "url": "/",
+        "type": "FRONTPAGE",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "title": "Shop",
+        "url": "/collections/all",
+        "type": "CATALOG",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "title": "Contact",
+        "url": "/pages/contact",
+        "type": "PAGE",
+        "resourceId": "gid://shopify/Page/169402761291",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/207156019275",
+    "handle": "footer",
+    "title": "Footer menu",
+    "items": [
+      {
+        "title": "Search",
+        "url": "/search",
+        "type": "SEARCH",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "title": "Your Privacy Choices",
+        "url": "/pages/data-sharing-opt-out",
+        "type": "PAGE",
+        "resourceId": "gid://shopify/Page/169402794059",
+        "items": []
+      }
+    ]
+  }
+]

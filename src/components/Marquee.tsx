@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 export function Marquee({ className }: { className?: string }) {
-  const items = Array.from({ length: 18 }, () => "GO KNIGHTS! ✨");
+  const items = Array.from({ length: 18 }, () => "GO KNIGHTS!");
 
   return (
     <div className={cn("w-full overflow-hidden border-t border-border bg-background", className)}>

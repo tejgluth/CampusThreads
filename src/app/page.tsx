@@ -9,6 +9,7 @@ export default async function HomePage() {
   const [products, collections] = await Promise.all([getAllProducts(), getCollections()]);
 
   const heroImage =
+    collections.find((c) => c.handle === "knight-life-hoodies")?.image ??
     products.find((p) => p.featuredImage?.url)?.featuredImage ??
     products.find((p) => p.images?.[0]?.url)?.images?.[0] ??
     null;
@@ -19,7 +20,7 @@ export default async function HomePage() {
     ),
   );
   const bestSellers = (bestSellersTagged.length ? bestSellersTagged : products).slice(0, 8);
-  const featuredCollections = collections.slice(0, 3);
+  const featuredCollections = collections.filter((c) => c.handle !== "frontpage").slice(0, 3);
 
   const hasData = products.length > 0 || collections.length > 0;
 
